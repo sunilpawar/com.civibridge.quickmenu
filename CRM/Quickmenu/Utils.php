@@ -205,7 +205,7 @@ class CRM_Quickmenu_Utils {
     }
 
     if (!empty($value['attributes']['icon'])) {
-      $menuIcon = sprintf('<i class="%s"></i>', $value['attributes']['icon']);
+      $menuIcon = sprintf('<i class="%s" role="img" aria-hidden="true"></i>', $value['attributes']['icon']);
       $name = $menuIcon . $name;
     }
 
