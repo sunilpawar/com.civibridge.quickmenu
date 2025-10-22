@@ -50,10 +50,7 @@ class CRM_Quickmenu_Utils {
 
     // Check for public pages
     // If public page and civicrm public theme is set, apply civicrm public theme
-    if (CRM_Utils_Array::value('is_public', $item)) {
-      return TRUE;
-    }
-    return FALSE;
+    return !empty($item['is_public']);
   }
 
   public static function buildNavigation() {
@@ -120,13 +117,13 @@ class CRM_Quickmenu_Utils {
     $i18n = CRM_Core_I18n::singleton();
 
     $name = $i18n->crm_translate($value['attributes']['label'], array('context' => 'menu'));
-    $url = CRM_Utils_Array::value('url', $value['attributes']);
-    $permission = CRM_Utils_Array::value('permission', $value['attributes']);
-    $operator = CRM_Utils_Array::value('operator', $value['attributes']);
-    $parentID = CRM_Utils_Array::value('parentID', $value['attributes']);
-    $navID = CRM_Utils_Array::value('navID', $value['attributes']);
-    $active = CRM_Utils_Array::value('active', $value['attributes']);
-    $target = CRM_Utils_Array::value('target', $value['attributes']);
+    $url = $value['attributes']['url'] ?? NULL;
+    $permission = $value['attributes']['permission'] ?? NULL;
+    $operator = $value['attributes']['operator'] ?? NULL;
+    $parentID = $value['attributes']['parentID'] ?? NULL;
+    $navID = $value['attributes']['navID'] ?? NULL;
+    $active = $value['attributes']['active'] ?? NULL;
+    $target = $value['attributes']['target'] ?? NULL;
 
     if (in_array($parentID, $skipMenuItems) || !$active) {
       $skipMenuItems[] = $navID;
